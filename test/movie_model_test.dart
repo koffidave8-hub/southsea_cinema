@@ -3,6 +3,20 @@ import 'package:southsea_cinema/models/movies.dart';
 
 void main() {
   group('Movies model tests', () {
+    test('converts to and from JSON', () {
+      final Movies movie = Movies.fromJson(<String, dynamic>{
+        'id': 'json_movie',
+        'name': 'JSON Movie',
+        'description': 'Loaded from JSON',
+        'dateTime': 'Friday 16 Oct 2026',
+        'ticketPrice': 8,
+        'imagePath': 'assets/images/test.jpg',
+      });
+
+      expect(movie.ticketPrice, 8.0);
+      expect(movie.toJson()['ticketPrice'], 8.0);
+    });
+
     test('creates Movies instance with given properties', () {
       const movie = Movies(
         id: 'film_test',
