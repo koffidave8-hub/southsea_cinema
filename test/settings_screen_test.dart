@@ -16,14 +16,41 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const Key('addressField')))
+          .controller!
+          .text,
+      isEmpty,
+    );
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const Key('emailField')))
+          .controller!
+          .text,
+      isEmpty,
+    );
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const Key('patronNumberField')))
+          .controller!
+          .text,
+      isEmpty,
+    );
+    expect(
+      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      isFalse,
+    );
+
     await tester.enterText(
-      find.widgetWithText(TextField, 'Address'),
+      find.byKey(const Key('addressField')),
       '10 Beach Road',
     );
     await tester.enterText(
-      find.widgetWithText(TextField, 'Email'),
+      find.byKey(const Key('emailField')),
       'cinema@example.com',
     );
+    await tester.ensureVisible(find.text('SAVE SETTINGS'));
     await tester.tap(find.text('SAVE SETTINGS'));
     await tester.pumpAndSettle();
 
