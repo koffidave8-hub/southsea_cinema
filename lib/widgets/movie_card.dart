@@ -35,6 +35,13 @@ class MovieCard extends StatelessWidget {
                   width: 160,
                   height: 280,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const SizedBox(
+                      width: 160,
+                      height: 280,
+                      child: Icon(Icons.movie, size: 64),
+                    );
+                  },
                 ),
                 const SizedBox(width: 16),
                 Expanded(
