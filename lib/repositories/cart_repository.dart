@@ -45,7 +45,7 @@ class CartRepository {
     if (_items.isEmpty) {
       return 0.0;
     }
-    return 1.50;
+    return 4.0;
   }
 
   double getTotalDue() {

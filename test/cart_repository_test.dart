@@ -26,8 +26,8 @@ void main() {
       expect(repository.getTotalItems(), 3);
       expect(repository.totalItemCount, 3);
       expect(repository.getSubtotal(), 22.5);
-      expect(repository.getDeliveryFee(), 1.5);
-      expect(repository.getTotalDue(), 24.0);
+      expect(repository.getDeliveryFee(), 4.0);
+      expect(repository.getTotalDue(), 26.5);
     });
 
     test('returns an unmodifiable item list and safely removes by index', () {
