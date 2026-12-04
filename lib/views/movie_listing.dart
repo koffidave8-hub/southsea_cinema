@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/models/movies.dart';
+import 'package:southsea_cinema/models/cart_item.dart';
+import 'package:southsea_cinema/repositories/cart_repository.dart';
+import 'package:southsea_cinema/widgets/basket_button.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 
@@ -22,7 +25,7 @@ class _MovieListingState extends State<MovieListing> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle),
-        
+        actions: const [BasketButton()],
       ),
       drawer: const NavDrawer(),
       body: Container(
@@ -45,6 +48,13 @@ class _MovieListingState extends State<MovieListing> {
                   width: 160,
                   height: 280,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const SizedBox(
+                      width: 160,
+                      height: 280,
+                      child: Icon(Icons.movie, size: 64),
+                    );
+                  },
                 ),
                 const SizedBox(height: 16),
                 
@@ -88,6 +98,11 @@ class _MovieListingState extends State<MovieListing> {
                   key: const Key('addToOrderButton'),
                   label: 'ADD TO ORDER',
                   onPressed: () {
+                    if (_tickets > 0) {
+                      CartRepository.instance.addItem(
+                        CartItem(movie: widget.movie, quantity: _tickets),
+                      );
+                    }
                     setState(() {
                       _message = _tickets == 0
                           ? 'Please select at least one ticket'
