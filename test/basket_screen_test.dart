@@ -26,11 +26,13 @@ void main() {
       const MaterialApp(home: BasketScreen()),
     );
 
-    expect(find.text('Test Movie'), findsOneWidget);
-    expect(find.textContaining('Subtotal'), findsOneWidget);
-    expect(find.text('Total due: £16.50'), findsOneWidget);
+    expect(find.textContaining('Test Movie'), findsOneWidget);
+    expect(find.text('Service Charge'), findsOneWidget);
+    expect(find.text('£4.00'), findsOneWidget);
+    expect(find.text('Total Due'), findsOneWidget);
+    expect(find.text('£19.00'), findsOneWidget);
 
-    await tester.tap(find.text('CHECKOUT'));
+    await tester.tap(find.text('BUY TICKETS'));
     await tester.pump();
 
     expect(cart.getItems(), isEmpty);
