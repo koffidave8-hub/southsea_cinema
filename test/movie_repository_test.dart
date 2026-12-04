@@ -3,7 +3,19 @@ import 'package:southsea_cinema/models/movies.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('MovieRepository unit tests', () {
+    test('loads and caches movies from the JSON asset', () async {
+      final MovieRepository repository = MovieRepository();
+
+      final movies = await repository.loadMoviesFromAsset();
+
+      expect(movies, hasLength(2));
+      expect(repository.loadMoviesFromAsset(), completion(hasLength(2)));
+      expect(repository.getMovies(), hasLength(2));
+    });
+
     test('getMovies returns two movies', () {
       final MovieRepository repository = MovieRepository();
       final List<Movies> movies = repository.getMovies();
